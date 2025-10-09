@@ -19,6 +19,11 @@ export default defineConfig((config) => {
     build: {
       target: 'esnext',
     },
+    server: {
+      allowedHosts: ['all'], // ✅ permite todos os domínios (Replit, Railway etc.)
+      host: true, // ✅ necessário para aceitar conexões externas
+      port: 5173,
+    },
     plugins: [
       nodePolyfills({
         include: ['buffer', 'process', 'util', 'stream'],
